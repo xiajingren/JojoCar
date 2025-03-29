@@ -97,16 +97,19 @@ void communication_init()
     esp_now_set_self_role(ESP_NOW_ROLE_COMBO);
     // 注册接收回调
     esp_now_register_recv_cb(on_data_recv);
-
-    while (!isPaired)
-    {
-        send_pairing_request();
-        delay(1000);
-    }
 }
 
-bool communication_isPaired()
+bool communication_is_paired()
 {
+    return isPaired;
+}
+
+bool communication_paring()
+{
+    if (isPaired)
+        return isPaired;
+
+    send_pairing_request();
     return isPaired;
 }
 

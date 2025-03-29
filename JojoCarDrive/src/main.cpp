@@ -13,8 +13,7 @@ void setup()
 
   communication_init();
   communication_register_recv_biz_msg_cb(recv_biz_msg_cb);
-
-  while (!communication_isPaired())
+  while (!communication_paring())
   {
     delay(1000);
   }

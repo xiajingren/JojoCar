@@ -11,7 +11,7 @@
 
 #include <stdint.h>
 
-typedef enum message_type_t
+enum message_type_t
 {
     UNKNOWN = 0,      // 未知
     PAIRING_REQUEST,  // 配对请求
@@ -23,7 +23,7 @@ typedef struct message_playload_t
 {
     uint8_t type;    // 消息类型
     uint8_t content; // 消息内容
-} struct_message;
+} message_playload_t;
 
 // 业务消息接收回调
 typedef void (*recv_biz_msg_cb_t)(uint8_t content);
@@ -32,7 +32,10 @@ typedef void (*recv_biz_msg_cb_t)(uint8_t content);
 void communication_init();
 
 // 是否配对成功
-bool communication_isPaired();
+bool communication_is_paired();
+
+// 配对
+bool communication_paring();
 
 // 注册业务消息接收回调
 void communication_register_recv_biz_msg_cb(recv_biz_msg_cb_t cb);
