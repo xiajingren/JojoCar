@@ -1,10 +1,13 @@
-#include "Arduino.h"
+#include <Arduino.h>
 #include "comm.h"
+#include "drive.h"
 
 void recv_biz_msg_cb(uint8_t content)
 {
   Serial.print("Received message callback: ");
   Serial.println(content);
+
+  drive_car_by_state(content);
 }
 
 void setup()
@@ -17,6 +20,8 @@ void setup()
   {
     delay(1000);
   }
+
+  drive_init();
 }
 
 void loop()

@@ -20,6 +20,7 @@ extern "C"
         CTRL_STATE_RIGHT,       // 右转
         CTRL_STATE_SPEEDUP,     // 加速
         CTRL_STATE_SPEEDDOWN,   // 减速
+        CTRL_STATE_STOP,        // 停止
     };
 
     void ctrl_init();
