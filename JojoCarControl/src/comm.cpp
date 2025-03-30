@@ -46,7 +46,7 @@ void on_data_recv(uint8_t *mac_addr, uint8_t *data, uint8_t len)
 
     Serial.print("Received Message !  ");
     Serial.print("  mac=");
-    Serial.println(macToString(mac_addr));
+    Serial.print(macToString(mac_addr));
     Serial.print("  ,type=");
     Serial.print(msg->type);
     Serial.print("  ,content=");

@@ -1,5 +1,6 @@
 #include "Arduino.h"
 #include "comm.h"
+#include "ctrl.h"
 
 void recv_biz_msg_cb(uint8_t content)
 {
@@ -17,10 +18,11 @@ void setup()
   {
     delay(1000);
   }
+
+  ctrl_init();
 }
 
 void loop()
 {
-  communication_send_biz_msg(random(10000));
-  delay(20000);
+  ctrl_loop();
 }

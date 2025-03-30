@@ -21,6 +21,4 @@ void setup()
 
 void loop()
 {
-  communication_send_biz_msg(random(100));
-  delay(2000);
 }
