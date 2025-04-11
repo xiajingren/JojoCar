@@ -56,16 +56,16 @@ void drive_car_by_state(uint8_t state)
         analogWrite(BIN2, speed_to_pwm_val());
         break;
     case ctrl_state_t::CTRL_STATE_LEFT: // 左转
-        analogWrite(AIN1, speed_to_pwm_val());
-        digitalWrite(AIN2, LOW);
-        digitalWrite(BIN1, HIGH);
-        digitalWrite(BIN2, HIGH);
-        break;
-    case ctrl_state_t::CTRL_STATE_RIGHT: // 右转
         analogWrite(AIN1, HIGH);
         analogWrite(AIN2, HIGH);
         analogWrite(BIN1, speed_to_pwm_val());
         digitalWrite(BIN2, LOW);
+        break;
+    case ctrl_state_t::CTRL_STATE_RIGHT: // 右转
+        analogWrite(AIN1, speed_to_pwm_val());
+        digitalWrite(AIN2, LOW);
+        digitalWrite(BIN1, HIGH);
+        digitalWrite(BIN2, HIGH);
         break;
     case ctrl_state_t::CTRL_STATE_SPEEDUP: // 加速
         set_speed(current_speed + 10);

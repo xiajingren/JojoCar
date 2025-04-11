@@ -12,14 +12,19 @@ void setup()
 {
   Serial.begin(115200);
 
+  pinMode(D8, OUTPUT);
+
   communication_init();
   communication_register_recv_biz_msg_cb(recv_biz_msg_cb);
   while (!communication_paring())
   {
+    digitalWrite(D8, !digitalRead(D8));
     delay(1000);
   }
 
   ctrl_init();
+
+  digitalWrite(D8, HIGH);
 }
 
 void loop()

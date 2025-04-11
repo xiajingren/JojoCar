@@ -2,13 +2,13 @@
 #include <OneButton.h>
 #include "comm.h"
 
-OneButton forward_button(D1);            // 前进
-OneButton backward_button(D2);           // 后退
-OneButton left_button(D3, true, false);  // 左转 D3默认已上拉
-OneButton right_button(D4, true, false); // 右转 D4默认已上拉
-OneButton speedup_button(D5);            // 加速
-OneButton speeddown_button(D6);          // 减速
-OneButton stop_button(D7);               // 停止
+OneButton forward_button(D1);   // 前进
+OneButton backward_button(D2);  // 后退
+OneButton left_button(D3);      // 左转
+OneButton right_button(D4);     // 右转
+OneButton speedup_button(D5);   // 加速
+OneButton speeddown_button(D6); // 减速
+OneButton stop_button(D7);      // 停止
 
 void ctrl_init()
 {
